@@ -89,6 +89,21 @@ def cmd_comment(args):
                       "created": data["created_time"]}, ensure_ascii=False))
 
 
+def cmd_set_status(args):
+    oid = nr.extract_id(args.target)
+    page = nr.request("GET", f"/pages/{oid}")
+    if page.get("object") == "error":
+        nr.die(page.get("message", "page fetch failed"))
+    # Only bugs: a wrong URL must not change some other page that happens to have a Status.
+    if (page.get("parent") or {}).get("database_id", "").replace("-", "") != BUGS_DB.replace("-", ""):
+        nr.die("That page is not in the Bug Report database; nothing was changed.")
+    before = nr.flatten_props(page.get("properties", {})).get("Status")
+    data = nr.request("PATCH", f"/pages/{oid}", {"properties": {"Status": {"status": {"name": args.status}}}})
+    if data.get("object") == "error":
+        nr.die(data.get("message", "status update failed"))
+    print(json.dumps({"ok": True, "id": data["id"], "from": before, "to": args.status}, ensure_ascii=False))
+
+
 def cmd_whoami(_args):
     me = resolve_person("me")
     u = nr.request("GET", f"/users/{me}")
@@ -250,9 +265,14 @@ def main():
     cw.add_argument("--no-prefix", action="store_true",
                     help="post the text verbatim without the 【name】 prefix")
 
+    ss = sub.add_parser("set-status", help="change a bug's Status (visible to the whole team)")
+    ss.add_argument("target", help="bug page URL or ID")
+    ss.add_argument("status", help="exact status name, e.g. Fixed")
+
     args = ap.parse_args()
     {"mine": cmd_mine, "list": cmd_list, "show": cmd_show, "stats": cmd_stats,
-     "whoami": cmd_whoami, "comments": cmd_comments, "comment": cmd_comment}[args.cmd](args)
+     "whoami": cmd_whoami, "comments": cmd_comments, "comment": cmd_comment,
+     "set-status": cmd_set_status}[args.cmd](args)
 
 
 if __name__ == "__main__":

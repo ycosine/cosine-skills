@@ -54,6 +54,10 @@ with `reah-bugs whoami`.
   verbatim. Visible to the whole team and the API cannot delete comments —
   always confirm the exact text with the user before posting unless they
   dictated it verbatim.
+- `set-status <url|id> <Status>` — **writes.** Sets the bug's Status property
+  (e.g. `Fixed`) and prints the previous value. Refuses pages outside the Bug
+  Report database. Visible to the whole team — only do it when the user asked
+  for it or a workflow they approved calls for it.
 
 ## Answering common asks
 
