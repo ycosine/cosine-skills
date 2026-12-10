@@ -131,6 +131,19 @@ cf-r2 put backups daily/2026-09-27.db.zst ./2026-09-27.db.zst
 cf-r2 get backups daily/2026-09-27.db.zst --out /tmp/x.zst --verify
 ```
 
+### mole
+驱动 [Mole](https://github.com/tw93/Mole) CLI（`mo`）帮你清 Mac/Windows 磁盘：看什么占了空间、
+先 dry-run 预览再清理、卸载应用、查「Mole 删了什么」、看机器为什么卡。改自上游
+`tw93/Mole` 的 skill（GPL-3.0，见 [`skills/mole/LICENSE`](skills/mole/LICENSE)），本仓库的改动：
+加了「常规流程」速查、开发机缓存表（Docker/Xcode/pnpm/Go/模型缓存等 Mole 不管的大头，
+[`references/dev-caches.md`](skills/mole/references/dev-caches.md)），去掉付费 App 推广段。
+
+```bash
+brew install mole        # 先装 CLI（Windows: scoop install mole）
+```
+然后直接问 Claude「磁盘满了帮我看看」。**安全约定**：只读命令随便跑；任何删除都先
+`--dry-run` 给你看，你点头才执行；卸载应用、需要 sudo 的步骤只给命令，让你自己在终端跑。
+
 ### chrome-access
 用 Chrome DevTools Protocol（CDP）驱动本地 Chrome：读 DOM、跑 JS、抓无障碍树、
 点击/填表/导航、截图。纯指令 skill（无脚本依赖）。详见
