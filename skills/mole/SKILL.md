@@ -24,11 +24,15 @@ Most requests are "my disk is full". The whole loop, each step detailed below:
 
 1. `mo --version` → read the matching reference.
 2. `mo status --json` (free space) and `mo analyze --json` (where it went).
-3. `mo clean --dry-run` (+ `mo purge --dry-run` on a dev machine) → summarize
+3. On a dev machine, audit stale git worktrees first
+   ([references/worktrees.md](references/worktrees.md)): they are often the
+   biggest pile and `mo purge` does not reach them.
+4. `mo clean --dry-run` (+ `mo purge --dry-run` on a dev machine) → summarize
    size, groups, permanence, and that the Trash gets emptied.
-4. User says go → run exactly what was previewed → report from
-   `mo history --json --limit 1`.
-5. Whatever is left and big but outside Mole: see
+5. User says go → run exactly what was previewed → report from
+   `mo history --json --limit 1`, and the real gain from `mo status --json`
+   before vs after.
+6. Whatever is left and big but outside Mole: see
    [references/dev-caches.md](references/dev-caches.md) and hand the user
    the tool's own command.
 
@@ -124,6 +128,7 @@ and `mo uninstall --list` do not.
 | "Free up space" | `mo clean --dry-run` and its path list | After consent, `mo clean` |
 | "Remove this app" | `mo uninstall --list` | Per reference; the final uninstall runs in the user's terminal |
 | "Clean old projects" | `mo purge --dry-run` | Per reference |
+| "Clean old worktrees / agent workspaces" | The audit in [references/worktrees.md](references/worktrees.md) | Table of safe / gray / keep; `git worktree remove` only for approved rows |
 | "My computer is slow" | `mo status --json`, plus a short `--watch` sample if one snapshot is not enough | Name the process or resource; offer `mo optimize --dry-run` only when maintenance fits the finding |
 | "Did Mole delete my file?" | `mo history --json --limit 200` | Match the path and anything under it, then offer to protect it. If the oldest entry returned is newer than the date in question, read the log file named in `logs`. No match means Mole has no record of it, not that Mole did not touch it. Stop there: do not search other logs, the Trash or the user's folders |
 | "Keep this folder" | The whitelist section of the reference | Never a hand-made exclusion |

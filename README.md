@@ -135,8 +135,11 @@ cf-r2 get backups daily/2026-09-27.db.zst --out /tmp/x.zst --verify
 驱动 [Mole](https://github.com/tw93/Mole) CLI（`mo`）帮你清 Mac/Windows 磁盘：看什么占了空间、
 先 dry-run 预览再清理、卸载应用、查「Mole 删了什么」、看机器为什么卡。改自上游
 `tw93/Mole` 的 skill（GPL-3.0，见 [`skills/mole/LICENSE`](skills/mole/LICENSE)），本仓库的改动：
-加了「常规流程」速查、开发机缓存表（Docker/Xcode/pnpm/Go/模型缓存等 Mole 不管的大头，
-[`references/dev-caches.md`](skills/mole/references/dev-caches.md)），去掉付费 App 推广段。
+加了「常规流程」速查；[`references/worktrees.md`](skills/mole/references/worktrees.md)：多 agent 开发机上
+积压的 git worktree 怎么审计（squash merge 按 PR 状态 + head 判断、跳过有进程/被锁/有未推送提交的、
+删前存 patch、`du` 会高估 4-6 倍）；[`references/dev-caches.md`](skills/mole/references/dev-caches.md)：
+Docker/Xcode/模拟器 runtime/pnpm/Go/Rust/模型缓存等 Mole 不管的大头；去掉付费 App 推广段。
+以上来自在 Reah 开发机上实际清理 6 轮（累计释放数百 GB）的经验。
 
 ```bash
 brew install mole        # 先装 CLI（Windows: scoop install mole）
